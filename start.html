@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-tXPbAJz4q6PYYdZ3rns78S4qeNqNLrlTTYxUl0tHttE='; img-src 'self'; script-src 'sha256-mD6md0UjZp3i8WILkcfgHoZJKHASfOBHUNq9dkyadGQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-h/hlkMGUhpA0juM32Hw9opPYGypEAUnkJRH9Hszv3vk='; img-src 'self'; script-src 'sha256-g//Y525dhH11mJYiMilxQczdAwEbSyIFiRYcMNAeHcI='; base-uri 'none'; form-action 'none'">
 <title>Planer</title>
 <link rel="apple-touch-icon" href="planer-ikona-180.png">
 <meta name="apple-mobile-web-app-title" content="Planer">
@@ -29,6 +29,7 @@
   .uwaga{ color:var(--uwaga); font-size:14px; font-weight:600; }
   .przycisk{ display:block; width:100%; margin-top:18px; padding:13px; border:0; border-radius:10px;
              background:var(--granat); color:#fff; font-size:16px; font-weight:600; text-align:center; text-decoration:none; }
+  .cichy{ background:transparent; color:var(--granat); border:1px solid var(--szary); }
   [hidden]{ display:none !important; }
 </style>
 </head>
@@ -47,8 +48,9 @@
     </ol>
     <p class="szary">Jeśli masz już starą ikonkę lub zakładkę Planera — usuń ją i używaj tej nowej.</p>
     <p class="uwaga">Nie wysyłaj nikomu adresu tej strony — działa jak Twój klucz do Planera.</p>
-    <a class="przycisk" id="wroc" href="#">Wróć do Planera</a>
-    <p class="szary"><a id="proba" href="#">Próba: ikonka z powiadomieniami</a></p>
+    <p>Chcesz dostawać powiadomienia na iPhonie lub iPadzie? Zamiast tej ikonki zrób ikonkę z powiadomieniami (iOS 16.4 lub nowszy).</p>
+    <a class="przycisk" id="powiadomienia" href="#">Ikonka z powiadomieniami</a>
+    <a class="przycisk cichy" id="wroc" href="#">Wróć do Planera</a>
   </div>
 
   <p class="szary" id="przejscie" hidden>Otwieram Planer…</p>
@@ -111,7 +113,7 @@
       if (p.nowa === '1') {
         history.replaceState(null, '', location.pathname + '#u=' + k + '&a=' + encodeURIComponent(adres));
         document.getElementById('wroc').href = cel;
-        document.getElementById('proba').href = 'iphone.html' + location.hash;
+        document.getElementById('powiadomienia').href = 'iphone.html' + location.hash;
         pokaz('instrukcja');
         return;
       }
