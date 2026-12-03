@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-tXPbAJz4q6PYYdZ3rns78S4qeNqNLrlTTYxUl0tHttE=' 'sha256-TupVwoDMZpemawVkiAsvTDRJDGmkyitfxJGyKK2w04o='; img-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'sha256-8FQBiVjPwa1zG15Qu7mceeEtA3Q/BK5bV00+mo09kLw=' https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging-compat.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-tXPbAJz4q6PYYdZ3rns78S4qeNqNLrlTTYxUl0tHttE=' 'sha256-TupVwoDMZpemawVkiAsvTDRJDGmkyitfxJGyKK2w04o='; img-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'sha256-GO5NzQBXIVfiKZ5MRlmZKiOER9nX8OKIDtAZURe3x+I=' https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging-compat.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>Planner</title>
 <link rel="apple-touch-icon" href="planer-ikona-180.png">
 <link rel="manifest" href="iphone.webmanifest">
@@ -110,7 +110,7 @@
     return fetch(ADRES, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit',
       body: JSON.stringify({ akcja: 'iphone', dane: dane }) })
       .then(function (r) { return r.json(); })
-      .then(function (o) { if (!o.ok) { if (o.kod === 'KLUCZ') pamiec('pl_push', ''); throw new Error(o.blad || 'Błąd.'); } return o.dane; });
+      .then(function (o) { if (!o.ok) throw new Error(o.blad || 'Błąd.'); return o.dane; });
   }
   function nazwa() {
     var ua = navigator.userAgent || '';
