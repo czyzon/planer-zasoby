@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-tXPbAJz4q6PYYdZ3rns78S4qeNqNLrlTTYxUl0tHttE=' 'sha256-TupVwoDMZpemawVkiAsvTDRJDGmkyitfxJGyKK2w04o='; img-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'sha256-GO5NzQBXIVfiKZ5MRlmZKiOER9nX8OKIDtAZURe3x+I=' https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging-compat.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-tXPbAJz4q6PYYdZ3rns78S4qeNqNLrlTTYxUl0tHttE=' 'sha256-TupVwoDMZpemawVkiAsvTDRJDGmkyitfxJGyKK2w04o='; img-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'sha256-eE6CRBVlQAthaCz1D0JC/rj8iMHqhHgJK4ODDa77kCw=' https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging-compat.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>Planner</title>
 <link rel="apple-touch-icon" href="planer-ikona-180.png">
 <link rel="manifest" href="iphone.webmanifest">
@@ -43,28 +43,32 @@
 <body>
 <main>
   <div class="karta" id="instrukcja" hidden>
-    <div class="glowa"><img src="planer-ikona-180.png" alt=""><h1>Ikonka Plannera z powiadomieniami</h1></div>
-    <p>Potrzebny jest iOS / iPadOS 16.4 lub nowszy.</p>
+    <div class="glowa"><img src="planer-ikona-180.png" alt=""><h1>Ikonka Plannera</h1></div>
     <ol>
-      <li>Stuknij <b>Udostępnij</b> — kwadrat ze strzałką w górę.</li>
-      <li>Wybierz <b>Do ekranu początkowego</b> (<b>Zum Home-Bildschirm</b>).</li>
-      <li>Jeśli widać przełącznik <b>Otwórz jako aplikację internetową</b> (<b>Als Web-App öffnen</b>) — włącz go.</li>
+      <li>Stuknij <b>Udostępnij</b> — kwadrat ze strzałką w górę (iPhone: na dole ekranu, iPad: u góry).</li>
+      <li>Wybierz <b>Do ekranu początkowego</b> (<b>Zum Home-Bildschirm</b>). Jeśli go nie widać, przewiń listę w dół.</li>
       <li>Stuknij <b>Dodaj</b> (<b>Hinzufügen</b>).</li>
-      <li>Otwórz Planner z nowej ikonki i stuknij <b>Włącz powiadomienia</b>.</li>
+      <li>Otwórz nową ikonkę i stuknij <b>Włącz powiadomienia</b>.</li>
     </ol>
-    <p class="uwaga">Nie wysyłaj nikomu adresu tej strony — działa jak Twój klucz do Plannera.</p>
+    <p class="szary">Jeśli masz już starą ikonkę lub zakładkę Plannera — usuń ją.</p>
+    <p class="uwaga">Nie wysyłaj nikomu adresu tej strony.</p>
+    <a class="przycisk cichy" id="wroc" href="#">Wróć do Plannera</a>
   </div>
 
   <div class="karta" id="dom" hidden>
     <div class="glowa"><img src="planer-ikona-180.png" alt=""><h1>Planner</h1></div>
+    <p id="pytanie">Planner może wysyłać powiadomienia, np. gdy ktoś prosi Cię o zastępstwo.</p>
     <p class="szary" id="stan" role="status"></p>
-    <button type="button" class="przycisk" id="wlacz" hidden>Włącz powiadomienia</button>
-    <a class="przycisk" id="otworz" href="#">Otwórz Planner</a>
+    <button type="button" class="przycisk" id="wlacz">Włącz powiadomienia</button>
+    <button type="button" class="przycisk cichy" id="bez">Bez powiadomień</button>
+    <a class="przycisk cichy" id="otworz" href="#" hidden>Otwórz Planner</a>
   </div>
+
+  <p class="szary" id="przejscie" hidden>Otwieram Planner…</p>
 
   <div class="karta" id="blad" hidden>
     <h1>Planner</h1>
-    <p>Ta ikonka nie zna Twojego klucza. Usuń ją, otwórz Planner w Safari i utwórz ikonkę jeszcze raz.</p>
+    <p>Ta ikonka nie działa. Usuń ją, otwórz Planner w Safari i utwórz ikonkę jeszcze raz.</p>
   </div>
   <noscript><p>Ta strona wymaga włączonej obsługi JavaScript.</p></noscript>
 </main>
@@ -78,7 +82,7 @@
   var K = '', ADRES = '';
 
   function el(id) { return document.getElementById(id); }
-  function pokaz(id) { ['instrukcja', 'dom', 'blad'].forEach(function (x) { el(x).hidden = (x !== id); }); }
+  function pokaz(id) { ['instrukcja', 'dom', 'blad', 'przejscie'].forEach(function (x) { el(x).hidden = (x !== id); }); }
   function stan(t) { el('stan').textContent = t; }
   function pamiec(n, v) { try { if (v === undefined) return localStorage.getItem(n) || ''; localStorage.setItem(n, v); } catch (e) {} return ''; }
   function samodzielna() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }
@@ -134,25 +138,22 @@
       .then(function () { pamiec('pl_push', String(Date.now())); });
   }
 
-  function rysuj() {
-    el('otworz').href = cel();
-    var moze = obsluga(), zgoda = moze ? Notification.permission : '';
-    el('wlacz').hidden = !(moze && (zgoda === 'default' || (zgoda === 'granted' && !pamiec('pl_push'))));
-    stan(!moze ? 'Powiadomienia nie są dostępne: potrzebny iOS 16.4 lub nowszy i otwarcie z ikonki.'
-      : zgoda === 'denied' ? 'Powiadomienia są zablokowane. Włącz je w Ustawieniach iPhone’a → Powiadomienia → Planner.'
-      : (zgoda === 'granted' && pamiec('pl_push')) ? 'Powiadomienia są włączone.' : 'Powiadomienia są wyłączone.');
-    pokaz('dom');
-  }
+  // Jedna ikonka: pytanie o powiadomienia tylko przy pierwszym otwarciu; potem od razu Planner.
+  function doPlannera() { pokaz('przejscie'); location.href = cel(); }
 
   function wlacz() {
-    var b = el('wlacz'); b.disabled = true; stan('Czekam na zgodę…');
+    el('wlacz').disabled = el('bez').disabled = true; stan('Czekam na zgodę…');
     Notification.requestPermission().then(function (z) {
-      if (z !== 'granted') { rysuj(); return; }
+      if (z !== 'granted') { doPlannera(); return; }
       stan('Włączam… (kilka sekund)');
-      return zarejestruj().then(function () { rysuj(); });
-    }).catch(function (e) { rysuj(); stan('Nie udało się włączyć powiadomień: ' + (e && e.message || e)); })
-      .then(function () { b.disabled = false; });
+      return zarejestruj().then(doPlannera);
+    }).catch(function (e) {
+      stan('Nie udało się włączyć powiadomień. Spróbuj jeszcze raz później.');
+      el('wlacz').disabled = el('bez').disabled = false;
+      el('otworz').hidden = false; el('bez').hidden = true;
+    });
   }
+  function bez() { pamiec('pl_nie', '1'); doPlannera(); }
 
   function start() {
     if (window.top !== window.self) { pokaz('blad'); return; }
@@ -165,12 +166,17 @@
       if (s !== PLANER_SKROT) { pokaz('blad'); return; }
       if (!samodzielna()) {
         history.replaceState(null, '', location.pathname + '#u=' + K + '&a=' + encodeURIComponent(ADRES));
+        el('wroc').href = cel();
         pokaz('instrukcja'); return;
       }
       pamiec('pl_u', K); pamiec('pl_a', ADRES);
+      el('otworz').href = cel();
       el('wlacz').addEventListener('click', wlacz);
-      rysuj();
-      if (!obsluga() || Notification.permission !== 'granted' || !pamiec('pl_push')) return;
+      el('bez').addEventListener('click', bez);
+      var zgoda = obsluga() ? Notification.permission : 'brak';
+      if (zgoda === 'brak' || zgoda === 'denied' || (pamiec('pl_nie') && !pamiec('pl_push'))) { doPlannera(); return; }
+      if (zgoda !== 'granted' || !pamiec('pl_push')) { pokaz('dom'); return; }
+      pokaz('przejscie');
       var stare = Date.now() - Number(pamiec('pl_push')) > ODSWIEZ_MS;
       var gotowe = stare ? Promise.race([zarejestruj().catch(function () {}), new Promise(function (r) { setTimeout(r, 6000); })]) : Promise.resolve();
       gotowe.then(function () { location.href = cel(); });
